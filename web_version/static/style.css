@@ -1,0 +1,179 @@
+:root {
+    color-scheme: light;
+    --surface-1: #fcfcfb;
+    --page: #f9f9f7;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #898781;
+    --gridline: #e1e0d9;
+    --baseline: #c3c2b7;
+    --border: rgba(11, 11, 11, 0.10);
+    --bar-default: #86b6ef;   /* sequential blue, light step */
+    --bar-highlight: #256abf; /* sequential blue, strong step */
+    --canvas-bg: #000000;
+    --canvas-stroke: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+        color-scheme: dark;
+        --surface-1: #1a1a19;
+        --page: #0d0d0d;
+        --text-primary: #ffffff;
+        --text-secondary: #c3c2b7;
+        --text-muted: #898781;
+        --gridline: #2c2c2a;
+        --baseline: #383835;
+        --border: rgba(255, 255, 255, 0.10);
+        --bar-default: #2a4d78;
+        --bar-highlight: #3987e5;
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --page: #0d0d0d;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --gridline: #2c2c2a;
+    --baseline: #383835;
+    --border: rgba(255, 255, 255, 0.10);
+    --bar-default: #2a4d78;
+    --bar-highlight: #3987e5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    background: var(--page);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px 20px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+    text-align: center;
+}
+
+#canvas {
+    background: var(--canvas-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+button {
+    flex: 1;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-1);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+#predictBtn {
+    background: var(--bar-highlight);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+button:active {
+    filter: brightness(0.92);
+}
+
+#result {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 4px 0 0;
+    text-align: center;
+    min-height: 1.4em;
+}
+
+/* Probability bar chart: one bar per digit 0-9, sequential blue hue,
+   the predicted digit highlighted with the strongest step. */
+#probBars {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2px;
+    height: 140px;
+    padding-top: 20px;
+    border-bottom: 1px solid var(--baseline);
+}
+
+.prob-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.prob-value {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    visibility: hidden;
+}
+
+.prob-col.is-max .prob-value {
+    visibility: visible;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.prob-bar {
+    width: 100%;
+    max-width: 24px;
+    background: var(--bar-default);
+    border-radius: 4px 4px 0 0;
+    transition: height 0.2s ease;
+}
+
+.prob-col.is-max .prob-bar {
+    background: var(--bar-highlight);
+}
+
+.prob-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.prob-col.is-max .prob-label {
+    color: var(--text-primary);
+    font-weight: 600;
+}

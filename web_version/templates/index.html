@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Handwritten Digit Recognizer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+    <h1>Handwritten Digit Recognizer</h1>
+
+    <canvas id="canvas" width="280" height="280"></canvas>
+
+    <div class="controls">
+        <button id="predictBtn">Predict</button>
+        <button id="clearBtn">Clear</button>
+    </div>
+
+    <p id="result">Draw a digit (0-9)</p>
+
+    <div id="probBars"></div>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
